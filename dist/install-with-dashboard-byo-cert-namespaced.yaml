@@ -6281,6 +6281,15 @@ spec:
                 - namespace
                 - projectId
                 type: object
+              mergeMethod:
+                default: merge
+                description: |-
+                  MergeMethod determines how promotion pull requests are merged: a merge commit
+                  ("merge") or a single squash commit ("squash"). Defaults to "merge".
+                enum:
+                - merge
+                - squash
+                type: string
               scmProviderRef:
                 description: ScmProviderObjectReference is a reference to a SCM provider
                   object.
@@ -6306,6 +6315,12 @@ spec:
             - scmProviderRef
             type: object
             x-kubernetes-validations:
+            - message: squash merge is not supported for Bitbucket Cloud
+              rule: '!has(self.bitbucketCloud) || !has(self.mergeMethod) || self.mergeMethod
+                != ''squash'''
+            - message: squash merge is not supported for Bitbucket Data Center
+              rule: '!has(self.bitbucketDataCenter) || !has(self.mergeMethod) || self.mergeMethod
+                != ''squash'''
             - message: exactly one of the fields in [github gitlab forgejo gitea bitbucketCloud
                 bitbucketDataCenter azureDevOps fake] must be set
               rule: (has(self.github)?1:0)+(has(self.gitlab)?1:0)+(has(self.forgejo)?1:0)+(has(self.gitea)?1:0)+(has(self.bitbucketCloud)?1:0)+(has(self.bitbucketDataCenter)?1:0)+(has(self.azureDevOps)?1:0)+(has(self.fake)?1:0)

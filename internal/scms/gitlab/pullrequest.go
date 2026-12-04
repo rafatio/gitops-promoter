@@ -192,15 +192,22 @@ func (pr *PullRequest) Merge(ctx context.Context, prObj v1alpha1.PullRequest) (s
 		return scms.MergeResult{}, fmt.Errorf("failed to get repo: %w", err)
 	}
 
+	squash := repo.Spec.GetMergeMethod() == v1alpha1.MergeMethodSquash
 	options := &gitlab.AcceptMergeRequestOptions{
 		AutoMerge:                new(false),
 		ShouldRemoveSourceBranch: new(false),
-		Squash:                   new(false),
+		Squash:                   new(squash),
 		SHA:                      new(prObj.Spec.MergeSha),
 	}
 	// Gitlab throws a 422 if you send it an empty commit message. So leave it as nil unless we have a message.
 	if prObj.Spec.Commit.Message != "" {
 		options.MergeCommitMessage = new(prObj.Spec.Commit.Message)
+		if squash {
+			// Depending on the project's merge method setting, the squash commit may be what lands
+			// as the target branch's first-parent commit, so it must carry the promoter's trailers
+			// too.
+			options.SquashCommitMessage = new(prObj.Spec.Commit.Message)
+		}
 	}
 
 	start := time.Now()

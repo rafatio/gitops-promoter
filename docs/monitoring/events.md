@@ -34,6 +34,7 @@ failure; the up-to-date failure message stays visible on the resource's Ready co
 | Normal     | PromotionCompleted  | The environment's active branch advanced to a new dry sha.                                                       |
 | Normal     | RestoreSuperseded    | A RestoreActiveCommit whose recorded restore is behind the active tip was deleted. The delete does not unblock that older restore commit. |
 | Normal     | ResolvedConflict    | A git merge conflict was resolved for a ChangeTransferPolicy.                                                    |
+| Normal     | AlignedProposedBranch | The proposed branch was reset to the active branch tip after a squash merge.                                   |
 | Normal     | PullRequestCreated  | A pull request was created for a ChangeTransferPolicy.                                                           |
 | Normal     | PullRequestMerged   | A pull request was merged for a ChangeTransferPolicy.                                                            |
 | Warning    | TooManyMatchingSha  | There is more than one CommitStatus for a given key and SHA. There must only be one CommitStatus per key/sha.    |

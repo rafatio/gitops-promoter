@@ -17,7 +17,7 @@ Estimated static CEL costs versus kube-apiserver limits, computed from `k8s.io/a
 | ControllerConfiguration | v1alpha1 | 600 | 0.00% |
 | DependentsSuccessfulCommitStatus | v1alpha1 | 151,500 | 0.15% |
 | GitCommitStatus | v1alpha1 | 0 | 0.00% |
-| GitRepository | v1alpha1 | 16 | 0.00% |
+| GitRepository | v1alpha1 | 30 | 0.00% |
 | PromotionStrategy | v1alpha1 | 7,903,503 | 7.90% |
 | PullRequest | v1alpha1 | 394 | 0.00% |
 | RestoreActiveCommit | v1alpha1 | 165 | 0.00% |
@@ -219,7 +219,9 @@ Source: `promoter.argoproj.io_gitrepositories.yaml`
 | Path | Cost | % of rule limit | Expression |
 |---|---:|---:|---|
 | `.spec` | 16 | 0.00% | `(has(self.github)?1:0)+(has(self.gitlab)?1:0)+(has(self.forgejo)?1:0)+(has(self.gitea)?1:0)+(has(self.bitbucketCloud)...` |
-| **Total** | **16** | **0.00%** | |
+| `.spec` | 7 | 0.00% | `!has(self.bitbucketCloud) \|\| !has(self.mergeMethod) \|\| self.mergeMethod != 'squash'` |
+| `.spec` | 7 | 0.00% | `!has(self.bitbucketDataCenter) \|\| !has(self.mergeMethod) \|\| self.mergeMethod != 'squash'` |
+| **Total** | **30** | **0.00%** | |
 
 #### PromotionStrategy
 

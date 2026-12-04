@@ -948,6 +948,8 @@ export type components = {
             gitea?: components["schemas"]["GiteaRepo"];
             github?: components["schemas"]["GitHubRepo"];
             gitlab?: components["schemas"]["GitLabRepo"];
+            /** @description MergeMethod determines how promotion pull requests are merged: a merge commit ("merge") or a single squash commit ("squash"). Defaults to "merge". */
+            mergeMethod?: string;
             /** @default {} */
             scmProviderRef: components["schemas"]["ScmProviderObjectReference"];
         };

@@ -1132,6 +1132,10 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: gitlab
       type:
         namedType: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.GitLabRepo
+    - name: mergeMethod
+      type:
+        namedType: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.MergeMethod
+      default: merge
     - name: scmProviderRef
       type:
         namedType: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.ScmProviderObjectReference
@@ -1278,6 +1282,8 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: subject
       type:
         scalar: string
+- name: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.MergeMethod
+  scalar: string
 - name: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.MetricLabelMode
   scalar: string
 - name: com.github.argoproj-labs.gitops-promoter.api.v1alpha1.MetricsConfiguration
